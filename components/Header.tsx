@@ -1,20 +1,18 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { locales, type Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionnaires";
 
-export const navigation = [
-  { href: "#accueil", label: "Accueil" },
-  { href: "#oeuvres", label: "Œuvres" },
-  { href: "#expositions", label: "Expositions" },
-  { href: "#apropos", label: "À propos" },
-  { href: "#actualites", label: "Actualités" },
-  { href: "#contact", label: "Contact" },
-];
+const sections = ["accueil", "oeuvres", "expositions", "apropos", "actualites", "contact"] as const;
 
 /** Écart minimal de défilement (px) avant de masquer ou réafficher le header. */
 const SEUIL = 6;
 
-export default function Header() {
+export default function Header({ lang }: { lang: Locale }) {
+  const { nav } = getDict(lang);
+  const router = useRouter();
   const [open, setOpen] = useState(false);
   const [cache, setCache] = useState(false);
   const [enHaut, setEnHaut] = useState(true);
@@ -62,7 +60,7 @@ export default function Header() {
       <button
         type="button"
         className="ml-auto border-0 bg-transparent text-2xl text-white md:hidden"
-        aria-label={open ? "Fermer le menu" : "Ouvrir le menu"}
+        aria-label={open ? nav.fermerMenu : nav.ouvrirMenu}
         aria-expanded={open}
         aria-controls="menu-principal"
         onClick={() => setOpen((v) => !v)}
@@ -73,18 +71,38 @@ export default function Header() {
         id="menu-principal"
         className={`${open ? "flex" : "hidden"} absolute inset-x-0 top-[65px] flex-col gap-[28px] bg-[#111] p-[25px] text-xs md:static md:ml-auto md:flex md:flex-row md:bg-transparent md:p-0`}
       >
-        {navigation.map((item) => (
+        {sections.map((id) => (
           <a
-            key={item.href}
-            href={item.href}
+            key={id}
+            href={`#${id}`}
             className="border-b border-transparent hover:border-current"
             onClick={() => setOpen(false)}
           >
-            {item.label}
+            {nav[id]}
           </a>
         ))}
       </nav>
-      <span className="text-[11px] md:ml-[30px]">FR</span>
+      <nav aria-label={nav.langue} className="flex gap-1.5 text-[11px] md:ml-[30px]">
+        {locales.map((l, i) => (
+          <span key={l} className="flex gap-1.5">
+            {i > 0 && <span aria-hidden="true">|</span>}
+            <a
+              href={`/${l}`}
+              hrefLang={l}
+              lang={l}
+              aria-current={l === lang ? "true" : undefined}
+              // Garde la section courante (#oeuvres…) en changeant de langue.
+              onClick={(e) => {
+                e.preventDefault();
+                router.push(`/${l}${window.location.hash}`);
+              }}
+              className={`border-b uppercase ${l === lang ? "border-current" : "border-transparent opacity-60 hover:opacity-100"}`}
+            >
+              {l}
+            </a>
+          </span>
+        ))}
+      </nav>
     </header>
   );
 }

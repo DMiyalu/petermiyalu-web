@@ -1,12 +1,15 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
+import { getDict } from "@/i18n/dictionnaires";
 
 /** Section à partir de laquelle le bouton apparaît (3e section : Expositions). */
 const SECTION_DECLENCHEUR = "expositions";
 
 /** Bouton flottant « Retour en haut » (flèche vers le haut). */
-export default function RetourEnHaut() {
+export default function RetourEnHaut({ lang }: { lang: Locale }) {
+  const libelle = getDict(lang).retourEnHaut;
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -33,8 +36,8 @@ export default function RetourEnHaut() {
   return (
     <a
       href="#accueil"
-      aria-label="Retour en haut"
-      title="Retour en haut"
+      aria-label={libelle}
+      title={libelle}
       tabIndex={visible ? 0 : -1}
       aria-hidden={!visible}
       className={`fixed right-5 bottom-5 z-20 flex h-12 w-12 items-center justify-center rounded-full border border-[#f3eee559] bg-[#080909e6] text-cream backdrop-blur-sm transition-[opacity,transform,background-color] duration-300 hover:bg-cream hover:text-ink md:right-8 md:bottom-8 ${

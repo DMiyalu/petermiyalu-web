@@ -2,6 +2,20 @@
 
 Date : 12 novembre 2026. Les 4 étapes de `CHANTIER.md` sont exécutées. Les décisions du 12 novembre sont appliquées (voir la section suivante). Rien n'a été commité.
 
+## Retours du 27 novembre (appliqués)
+
+| Section | Ce qui a été fait |
+|---|---|
+| Hero | Carrousel en fondu (6 s, pause au survol, arrêt si « animations réduites », points de navigation) avec les 4 photos de `For carrousel/` → `public/images/carrousel/`. Sur ordinateur, les portraits verticaux sont affichés en entier à droite, bord gauche fondu dans le noir. Bloc « Images / Mouvements / Territoires / Kinshasa / Québec / Worldwide » supprimé. |
+| Œuvres | Source : `public/files/oeuvres/` (8 dossiers). *Fil rouge*, *Chorégraphie des villes* et *La danse du matin* n'y sont pas : retirées des Œuvres, gardées dans Expositions et la biographie. Textes de `TEXTE/Document sans titre (3).pdf` ajoutés. **Titres déduits des photos** (à confirmer) : Performance 1 = *Vide* (valises), Performance 2 = *Ce qui reste sous les ongles* (pancartes « Congo, cobalt, uranium »), Performance 3 = *Présence* (chaises en cercle). « Série photo Qualifié » s'appelle maintenant *Qualifié*. Ngoma : « puise puise » corrigé et « cette ville » remplacé par « Goma ». *Tala ngai* n'a toujours pas de texte. |
+| Fenêtre de détail | Photo affichée en entier (`object-contain` sur fond sombre, zone de 50 vh / 62 vh). Lien « Demander une projection » seulement pour les œuvres. |
+| À propos | Une seule photo : `Photo portrait/official.JPG` → `portrait-official.jpg`. Sous-titres « Parcours & démarche » et « Démarche artistique » et repères Kinshasa / Québec / Worldwide supprimés ; bio et démarche à la suite, texte justifié avec césure. |
+| Actualités | Chaque carte ouvre la fenêtre de détail (texte complet tiré de la biographie, photos). |
+| Langues | Domaine : `https://www.petermiyalu.com` (`metadataBase`, liens `canonical`/`hreflang` absolus). Français par défaut (`/` → `/fr`), anglais sur `/en`, sélecteur FR \| EN dans le header (garde la section courante). Textes d'interface : `i18n/dictionnaires.ts` ; contenus : champs `{ fr, en }` dans `data/`. **Traductions anglaises à faire relire par Peter.** |
+
+**À faire avant la mise en ligne**
+- `public/files/` contient de nouveau `cv/CV Peter Miyalu.pdf` et `Demarche artistique/Démarche artistique.docx` (données privées, voir le point 5). Tout ce dossier est servi publiquement par `next start` : le déplacer hors de `public/` avant tout déploiement.
+
 ## Décisions du 12 novembre (appliquées)
 
 | # | Décision | Ce qui a été fait |

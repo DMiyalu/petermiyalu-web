@@ -20,3 +20,11 @@ export function imageOf(slug: string, index = 0): Img | null {
 }
 
 export const portraits: Img[] = manifest.profil.map(({ src, width, height }) => ({ src, width, height }));
+
+const sansSource = ({ src, width, height }: Img): Img => ({ src, width, height });
+
+/** Photo de la section À propos (Photo portrait/official.JPG). */
+export const portraitOfficiel: Img | null = manifest.official ? sansSource(manifest.official) : null;
+
+/** Images du carrousel du hero (dossier « For carrousel »). */
+export const carrousel: Img[] = manifest.carrousel.map(sansSource);
