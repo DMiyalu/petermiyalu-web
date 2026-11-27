@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { cadrage } from "@/data/images";
 import { useState } from "react";
 import { filtresOeuvres, oeuvres, sousTitre, type Categorie, type Oeuvre } from "@/data/oeuvres";
 import type { Locale } from "@/i18n/config";
@@ -45,7 +46,7 @@ function Carte({
           alt={oeuvre.alt[lang]}
           fill
           sizes={feature ? "(max-width: 700px) 86vw, 56vw" : "(max-width: 700px) 86vw, 28vw"}
-          className="object-cover transition-transform duration-[600ms] group-hover:scale-[1.04]"
+          className={`object-cover ${cadrage(oeuvre.cover)} transition-transform duration-[600ms] group-hover:scale-[1.04]`}
         />
       ) : (
         <div className="absolute inset-0 transition-transform duration-[600ms] group-hover:scale-[1.04]">

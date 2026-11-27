@@ -28,3 +28,6 @@ export const portraitOfficiel: Img | null = manifest.official ? sansSource(manif
 
 /** Images du carrousel du hero (dossier « For carrousel »). */
 export const carrousel: Img[] = manifest.carrousel.map(sansSource);
+
+/** Cadrage dans une vignette recadrée : portrait → haut (la tête reste visible), paysage → centre. */
+export const cadrage = (img: Img) => (img.height > img.width ? "object-top" : "object-center");

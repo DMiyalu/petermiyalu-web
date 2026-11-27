@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { cadrage } from "@/data/images";
 import { useState } from "react";
 import { actualites, type Actualite } from "@/data/actualites";
 import type { Locale } from "@/i18n/config";
@@ -45,7 +46,7 @@ export default function Actualites({ lang }: { lang: Locale }) {
                     alt={a.alt[lang]}
                     fill
                     sizes="(max-width: 700px) 86vw, 28vw"
-                    className="object-cover transition-transform duration-[600ms] group-hover:scale-[1.04]"
+                    className={`object-cover ${cadrage(visuel)} transition-transform duration-[600ms] group-hover:scale-[1.04]`}
                   />
                 )}
               </span>

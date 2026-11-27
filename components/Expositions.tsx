@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { cadrage } from "@/data/images";
 import { useState } from "react";
 import { expositions, filtresExpositions, type Exposition } from "@/data/expositions";
 import type { Locale } from "@/i18n/config";
@@ -73,7 +74,7 @@ export default function Expositions({ lang }: { lang: Locale }) {
                     alt={t.altVisuel(e.titre[lang])}
                     fill
                     sizes="(max-width: 700px) 40vw, 30vw"
-                    className="object-cover transition-transform duration-[600ms] group-hover:scale-[1.04]"
+                    className={`object-cover ${cadrage(e.image)} transition-transform duration-[600ms] group-hover:scale-[1.04]`}
                   />
                 ) : (
                   <TypoVisual texte={e.annee[lang]} label={e.titre[lang]} petit lang={lang} />

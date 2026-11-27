@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Masque la bulle « N » de Next.js en développement (les erreurs restent affichées).
+  devIndicators: false,
   experimental: {
     agentFeedback: true,
   },
